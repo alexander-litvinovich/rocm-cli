@@ -11,7 +11,11 @@
 //! runs its own test of the KFD topology step's check, which refuses any host
 //! but bare-metal Linux.
 
+// This file calls no step, so the checks only steps call are unused here. The
+// allow sits on this declaration rather than on those functions so the `e2e`
+// target, which does call them, still warns if a call is dropped.
 #[path = "e2e/host_guard.rs"]
+#[allow(dead_code)]
 mod host_guard;
 
 #[test]

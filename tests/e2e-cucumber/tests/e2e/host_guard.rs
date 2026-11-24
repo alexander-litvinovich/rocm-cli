@@ -43,9 +43,6 @@ fn bare_metal_linux(os: &str, is_wsl: bool) -> BareMetalLinux {
 /// `@requires-os:linux @requires-bare-metal`: reaching it anywhere else means
 /// the tags were bypassed (an explicit filter) or dropped, and the step would
 /// otherwise find no premise and pass without asserting.
-// Only `driver_host_guard.rs`, which includes this file under the test harness
-// and calls no step, leaves it unused.
-#[cfg_attr(test, allow(dead_code))]
 pub fn this_host_is_bare_metal_linux() -> BareMetalLinux {
     let cap = e2e_cucumber::capability::host_capability();
     bare_metal_linux(&cap.os_family, cap.is_wsl)

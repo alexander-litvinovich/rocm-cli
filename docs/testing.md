@@ -5312,10 +5312,13 @@ for live ROCm GPU acceptance.
 
 ## The Serve Reuse Exemption From The No-GPU Refusal
 
-Under the default `gpu_required` policy, `rocm serve` refuses on a host with no
-usable AMD GPU before any engine work. A `serve` that matches an
-already-running managed service for the same engine and model launches nothing,
-so it is exempt and reaches the reuse short-circuit. See
+Under the default `gpu_required` policy, on Linux (including WSL2), where the CLI
+can probe which GPUs are usable, `rocm serve` refuses on a host with no usable
+AMD GPU before any engine work; on native Windows there is no such probe, so the
+refusal never fires (`has_usable_amd_gpu` in
+[gpu_visibility.rs](../crates/rocm-core/src/host_gpu/gpu_visibility.rs)). A
+`serve` that matches an already-running managed service for the same engine and
+model launches nothing, so it is exempt and reaches the reuse short-circuit. See
 [the README](../README.md#reuse-is-exempt-from-the-no-gpu-refusal) for the
 user-facing contract.
 

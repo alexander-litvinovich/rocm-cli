@@ -195,7 +195,7 @@ stays untested, say which and why in the PR text.
 carries `@requires-os:<os>` (or `@requires-wsl` where the premise is WSL2 itself), plus
 `@requires-bare-metal` where WSL2 lacks the interface, even when `@requires-gpu` or another
 capability tag already gates it; "Capability-tagged scenarios name their OS" in
-[docs/testing.md](docs/testing.md) says why and what checks it.
+[docs/testing.md](docs/testing.md#capability-tagged-scenarios-name-their-os) says why and what checks it.
 
 ## 4) Live State Verification Before Any External Claim
 
