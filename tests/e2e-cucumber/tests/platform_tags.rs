@@ -170,6 +170,19 @@ const ALLOWED_ANY_OS: &[(&str, &str)] = &[
         "the retry and recovery message are OS-neutral; the failure is injected before any \
          download",
     ),
+    // The scripted engine (`rocm/e2e-test-hooks`), which stands in for the engine on any host
+    (
+        "serve-scripted-death-after-startup",
+        "the scripted engine spawns a real `__engine-serve-http` child on Linux and Windows \
+         alike, and the steps assert the non-zero exit, the crash message and the `failed` \
+         record with no OS branch",
+    ),
+    (
+        "serve-scripted-external-stop-while-attached",
+        "the scripted engine spawns a real `__engine-serve-http` child on Linux and Windows \
+         alike, and `rocm services stop` ends it on both; the steps assert exit zero and a \
+         record that does not read `failed` with no OS branch",
+    ),
     // remote.feature
     ("remote-doctor-refuses-to-install", REMOTE_OVER_SSH),
     ("remote-serve-publishes-endpoint", REMOTE_OVER_SSH),
@@ -215,6 +228,14 @@ const ALLOWED_ANY_OS: &[(&str, &str)] = &[
     (
         "runtime-lemonade-backend-alignment-opt-out",
         "Lemonade and the default SDK both install on Linux and Windows",
+    ),
+    (
+        "runtime-lemonade-backend-alignment-failure-remembered",
+        "the backend alignment runs on Linux and Windows (`@requires-bare-metal` keeps it off \
+         WSL2, where Lemonade picks Vulkan instead), and the Given that reinstalls Lemonade \
+         (`lemonade_reinstall_failed_alignment` in lemonade_install_steps.rs) requires the \
+         printed alignment failure and its record, so a host that never attempts it fails \
+         rather than passes",
     ),
     // therock_next_generation.feature
     (
