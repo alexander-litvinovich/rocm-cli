@@ -170,6 +170,14 @@ const ALLOWED_ANY_OS: &[(&str, &str)] = &[
         "the retry and recovery message are OS-neutral; the failure is injected before any \
          download",
     ),
+    (
+        "serve-rejects-no-advertised-device-policy",
+        "clap's `--device` value check and `parse_device_policy` have no OS branch, and the \
+         step looks only for their refusal wording. The one OS gate `serve` runs before the \
+         policy check, `ensure_engine_allowed_on_os`, passes the engine the step serves with on \
+         every OS (`effective_serve_engine` picks Lemonade on Windows), so the check is reached \
+         everywhere, whatever host-level refusal follows",
+    ),
     // The scripted engine (`rocm/e2e-test-hooks`), which stands in for the engine on any host
     (
         "serve-scripted-death-after-startup",
